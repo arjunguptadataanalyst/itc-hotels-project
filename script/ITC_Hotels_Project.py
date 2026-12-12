@@ -2,6 +2,7 @@
 # Python: NumPy, Pandas and Matplotlib
 
 # Importing Libraries
+from pathlib import Path
 try:
     import numpy as np
     import pandas as pd
@@ -17,7 +18,7 @@ print("Python:", sys.version.split()[0])
 
 # Loading the dataset
 
-df = pd.read_csv(r"C:\Users\arjun\OneDrive\Desktop\Python\Project\ITC_Hotels.csv")
+df = pd.read_csv(Path(__file__).resolve().parent.parent / "ITC_Hotels.zip")
 print("\nDataset loaded.")
 print()
 
@@ -74,12 +75,12 @@ print()
 #Question 6: Clean the data properly and format the data with the proper datatypes.
 # Converting the Excel serial integers to proper dates
 print("Converting Excel serial integers to proper dates.")
-df["Checkin_Date"] = pd.to_datetime(df["Checkin_Date"])
-df["Checkout_Date"] = pd.to_datetime(df["Checkout_Date"])
+df["Checkin_Date"] = pd.to_datetime(df["Checkin_Date"], unit="D", origin="1899-12-30")
+df["Checkout_Date"] = pd.to_datetime(df["Checkout_Date"], unit="D", origin="1899-12-30")
 print()
 
 # Strip whitespace from all text columns
-print("Striping whitespaces from all text columns.")
+print("Stripping whitespace from all text columns.")
 df["Hotel_Name"] = df["Hotel_Name"].str.strip()
 df["City"] = df["City"].str.strip()
 df["Room_Type"] = df["Room_Type"].str.strip()
@@ -318,7 +319,7 @@ print()
 # Question 20: Quarterly Net Revenue - np.diff() and np.cumsum().
 print("Quarterly Net Revenue - np.diff() and np.cumsum().")
 print("\nSolution:")
-quarterly = df.groupby("Quarter")["Net_Revenue"].sum().sort_index()
+quarterly = df.groupby(["Year", "Quarter"])["Net_Revenue"].sum().sort_index()
 q_arr = np.array(quarterly)
 print("Quarters:", list(quarterly.index))
 print("Revenue per Qtr:", q_arr)
@@ -377,7 +378,7 @@ print()
 # Question 26: Total Gross Revenue per Month.
 print("Total Gross Revenue per Month.")
 print("\nSolution:")
-c5 = df.groupby("Month")["Gross_Revenue"].sum()
+c5 = df.groupby(df["Checkin_Date"].dt.to_period("M"))["Gross_Revenue"].sum()
 print(c5.sort_index())
 print()
 
@@ -476,8 +477,8 @@ d1 = df.groupby("Hotel_Category").agg(
 print(d1.sort_values(by="Total_Revenue", ascending=False))
 print("\nInsight:")
 print("Luxury leads in both total and average revenue per booking.")
-print("Resort has the fewest bookings - high growth potential with better marketing.")
-print("Prioritise Luxury expansion for maximum revenue return per property.")
+print("The booking counts describe this synthetic sample.")
+print("Compare margin and capital costs before evaluating expansion.")
 print()
 
 # Question 36: Which booking channels should get more marketing investment?
@@ -491,9 +492,8 @@ d2 = df.groupby("Booking_Channel").agg(
 )
 print(d2.sort_values(by="Total_Revenue", ascending=False))
 print("\nInsight:")
-print("Channels with high total revenue AND high avg rating deserve investment.")
-print("OTA channels drive volume - invest in partnerships.")
-print("Website and Corporate channels offer higher avg revenue per booking.")
+print("Recorded net values include cancellations and no-shows.")
+print("Compare checked-out stays and channel costs before moving spend.")
 print()
 
 # Question 37: How much does COVID impact level affect per-booking revenue?
@@ -511,8 +511,7 @@ print("\nAvg Revenue (Low impact): Rs.", round(avg_low,  2))
 print("Avg Revenue (High impact): Rs.", round(avg_high, 2))
 print("Difference per booking: Rs.", round(avg_low - avg_high, 2))
 print("\nInsight:")
-print("Low-impact periods generate measurably higher revenue per booking.")
-print("COVID restrictions directly suppressed booking value.")
+print("The difference between these synthetic groups cannot establish a causal effect.")
 print()
 
 # Question 38: Use groupby filter() to isolate high-performing hotel categories.
@@ -536,8 +535,7 @@ corr_val = df["Discount"].corr(df["Customer_Rating"])
 print("Correlation (Discount vs Customer Rating) :", round(corr_val, 4))
 print("\nInsight:")
 if abs(corr_val) < 0.1:
-    print("Near-zero correlation. Discounts do not meaningfully improve ratings.")
-    print("Service quality drives satisfaction, not price reductions.")
+    print("There is little evidence of a linear association in these synthetic records.")
 else:
     print("Moderate correlation of", round(corr_val, 4), "- investigate further.")
 print()
@@ -550,8 +548,7 @@ print("Std Dev: Rs.", round(df["Net_Revenue"].std(),  2))
 print("Variance: Rs.", round(df["Net_Revenue"].var(),  2))
 print("\nInsight:")
 print("A high standard deviation means booking values vary widely.")
-print("ITC Hotels serves both budget-conscious and premium guests.")
-print("The large spread indicates an opportunity for targeted packages.")
+print("The spread describes the simulated mixture of booking values.")
 print()
 
 # Question 41: Compare avg Net Revenue - VIP vs Corporate customers.
@@ -590,9 +587,7 @@ d6 = df.groupby("Payment_Mode")["Net_Revenue"].agg(
 d6 = d6.sort_values(by="Booking_Count", ascending=False)
 print(d6)
 print("\nInsight:")
-print("The mode with the highest booking count needs zero-downtime infrastructure.")
-print("The mode with the highest avg revenue targets premium customers.")
-print("Offer loyalty rewards on the highest-volume mode to retain users.")
+print("A payment decision also needs failure rates and processing fees.")
 print()
 
 # Visualizations
@@ -607,9 +602,9 @@ cat_rev = df.groupby("Hotel_Category")["Net_Revenue"].sum().sort_values(ascendin
 cat_labels = list(cat_rev.index)
 cat_values = list(cat_rev.values)
 
-month_rev = df.groupby("Month")["Net_Revenue"].sum().sort_index()
-month_gr = df.groupby("Month")["Gross_Revenue"].sum().sort_index()
-m_labels = list(month_rev.index)
+month_rev = df.groupby(df["Checkin_Date"].dt.to_period("M"))["Net_Revenue"].sum().sort_index()
+month_gr = df.groupby(df["Checkin_Date"].dt.to_period("M"))["Gross_Revenue"].sum().sort_index()
+m_labels = list(month_rev.index.strftime("%b"))
 m_net = list(month_rev.values)
 m_gross = list(month_gr.values)
 
@@ -635,7 +630,7 @@ plt.xlabel("Hotel Category")
 plt.ylabel("Total Net Revenue (Rs.)")
 plt.grid(True)
 plt.savefig("V1_category_revenue.png")
-plt.show()
+plt.close()
 
 # Visualization 2: Line chart - total Net Revenue by Month.
 plt.plot(m_labels, m_net, color="green", marker="o")
@@ -644,7 +639,7 @@ plt.xlabel("Month")
 plt.ylabel("Net Revenue (Rs.)")
 plt.grid(True)
 plt.savefig("V2_monthly_trend.png")
-plt.show()
+plt.close()
 
 # Visualization 3: Histogram - Customer Rating with custom bins.
 plt.hist(list(df["Customer_Rating"]),
@@ -656,7 +651,7 @@ plt.xlabel("Customer Rating")
 plt.ylabel("Number of Bookings")
 plt.grid(True)
 plt.savefig("V3_rating_histogram.png")
-plt.show()
+plt.close()
 
 # Visualization 4: Two line series - Net Revenue vs Gross Revenue across months.
 plt.plot(m_labels, m_net,   color="blue",  marker="o", label="Net Revenue")
@@ -667,7 +662,7 @@ plt.ylabel("Revenue (Rs.)")
 plt.legend()
 plt.grid(True)
 plt.savefig("V4_net_vs_gross.png")
-plt.show()
+plt.close()
 
 # Visualization 5: 3-panel vertical dashboard - subplot(3,1,n).
 plt.figure(figsize=(8, 10))
@@ -693,7 +688,7 @@ plt.grid(True)
 
 plt.tight_layout()
 plt.savefig("V5_vertical_dashboard.png")
-plt.show()
+plt.close()
 
 # Visualization 6: 3-panel horizontal dashboard - subplot(1,3,n).
 plt.figure(figsize=(15, 5))
@@ -701,6 +696,7 @@ plt.figure(figsize=(15, 5))
 plt.subplot(1, 3, 1)
 plt.plot(m_labels, m_net, color="green", marker="o")
 plt.title("Monthly Revenue Trend")
+plt.xticks(rotation=45)
 plt.xlabel("Month")
 plt.ylabel("Net Revenue (Rs.)")
 plt.grid(True)
@@ -708,6 +704,7 @@ plt.grid(True)
 plt.subplot(1, 3, 2)
 plt.bar(city_lab, city_vals, color="steelblue", edgecolor="black")
 plt.title("Top 5 Cities by Revenue")
+plt.xticks(rotation=35)
 plt.xlabel("City")
 plt.ylabel("Net Revenue (Rs.)")
 plt.grid(True)
@@ -724,7 +721,7 @@ plt.grid(True)
 
 plt.tight_layout()
 plt.savefig("V6_horizontal_dashboard.png")
-plt.show()
+plt.close()
 
 # Visualization 7: 2021 vs 2022 Quarterly Net Revenue - side by side subplots.
 plt.figure(figsize=(10, 5))
@@ -745,7 +742,7 @@ plt.grid(True)
 
 plt.tight_layout()
 plt.savefig("V7_quarterly_comparison.png")
-plt.show()
+plt.close()
 
 print("All charts saved.")
 print()
