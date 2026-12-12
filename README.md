@@ -37,7 +37,9 @@ python analysis.py
 
 ## Original project
 
-The [project brief](analytics-questions/Project%20Questions.pdf) covers 55 exercises across data cleaning, feature engineering, business questions, NumPy, pandas and visualisation. The [original Python exercise script](script/ITC_Hotels_Project.py) and [seven Matplotlib figures](visuals/) are retained for reference. Use the root-level script above for the portable comparison and calendar-ordered totals. Several original charts sort month names alphabetically.
+The [project brief](analytics-questions/Project%20Questions.pdf) covers 55 exercises across data cleaning, feature engineering, business questions, NumPy, pandas and visualisation. The [Python exercise script](script/ITC_Hotels_Project.py) now loads the same archive and orders the months by check-in date. The [original seven Matplotlib figures](visuals/) remain available for comparison. Some older figures sort month names alphabetically.
+
+To regenerate the figures, install Matplotlib alongside NumPy and pandas, then run `python script/ITC_Hotels_Project.py` from the repository root. The script writes seven PNG files into the working directory. I tested the full exercise with Python 3.15, pandas 3.1.1, NumPy 2.5.4 and Matplotlib 3.11.2.
 
 <img src="visuals/V5_vertical_dashboard.png" alt="Original Matplotlib dashboard with net booking value by hotel category, booking count by channel and a distribution of booking values" width="600">
 
