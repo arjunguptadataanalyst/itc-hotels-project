@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="title desc">
+<title id="title">Hotel channel comparison by booking status</title>
+<desc id="desc">Average recorded net value per row, website minus MakeMyTrip. All booking records: +96.26 INR. Checked-out stays: -284.43 INR.</desc>
+<rect width="1200" height="675" fill="#101e19"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="58" y="56" fill="#c6fa76" font-size="23" font-weight="700" text-anchor="start">ITC HOTELS    /    PYTHON</text>
+<text x="1142" y="56" fill="#b5c9bc" font-size="22" font-weight="700" text-anchor="end">SYNTHETIC DATA</text>
+<text x="56" y="129" fill="#f4f8ef" font-size="55" font-weight="700" text-anchor="start">Which booking channel leads?</text>
+<text x="58" y="181" fill="#b5c9bc" font-size="30" font-weight="400" text-anchor="start">Mean net value per record in INR, website minus MakeMyTrip</text>
+<line x1="58" y1="218" x2="1142" y2="218" stroke="#345047" stroke-width="2"/>
+<text x="348" y="273" fill="#82dcff" font-size="25" font-weight="700" text-anchor="start">MakeMyTrip leads</text>
+<text x="1004" y="273" fill="#c6fa76" font-size="25" font-weight="700" text-anchor="end">Website leads</text>
+<line x1="348" y1="303" x2="348" y2="508" stroke="#345047" stroke-width="2"/>
+<text x="348" y="543" fill="#b5c9bc" font-size="24" font-weight="400" text-anchor="middle">−300</text>
+<line x1="676" y1="303" x2="676" y2="508" stroke="#b5c9bc" stroke-width="2"/>
+<text x="676" y="543" fill="#b5c9bc" font-size="24" font-weight="400" text-anchor="middle">0</text>
+<line x1="1004" y1="303" x2="1004" y2="508" stroke="#345047" stroke-width="2"/>
+<text x="1004" y="543" fill="#b5c9bc" font-size="24" font-weight="400" text-anchor="middle">+300</text>
+<text x="58" y="347" fill="#f4f8ef" font-size="26" font-weight="700" text-anchor="start">All booking records</text>
+<text x="58" y="382" fill="#b5c9bc" font-size="24" font-weight="400" text-anchor="start">300,000 rows</text>
+<line x1="348" y1="351" x2="1004" y2="351" stroke="#345047" stroke-width="2"/>
+<line x1="676" y1="351" x2="781.2" y2="351" stroke="#c6fa76" stroke-width="10"/>
+<circle cx="781.2" cy="351" r="13" fill="#c6fa76"/>
+<text x="1142" y="360" fill="#c6fa76" font-size="29" font-weight="700" text-anchor="end">+96.26</text>
+<text x="58" y="459" fill="#f4f8ef" font-size="26" font-weight="700" text-anchor="start">Checked-out stays</text>
+<text x="58" y="494" fill="#b5c9bc" font-size="24" font-weight="400" text-anchor="start">105,215 rows</text>
+<line x1="348" y1="463" x2="1004" y2="463" stroke="#345047" stroke-width="2"/>
+<line x1="676" y1="463" x2="365.0" y2="463" stroke="#82dcff" stroke-width="10"/>
+<circle cx="365.0" cy="463" r="13" fill="#82dcff"/>
+<text x="1142" y="472" fill="#82dcff" font-size="29" font-weight="700" text-anchor="end">−284.43</text>
+<line x1="58" y1="578" x2="1142" y2="578" stroke="#345047" stroke-width="2"/>
+<text x="58" y="633" fill="#f4f8ef" font-size="29" font-weight="700" text-anchor="start">The leader changes when the comparison is limited to completed stays.</text>
+</g></svg>
