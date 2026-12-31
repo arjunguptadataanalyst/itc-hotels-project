@@ -1,6 +1,6 @@
 # ITC Hotels booking analysis in Python
 
-**Arjun Gupta · [Arjun Analyst](https://arjunguptadataanalyst.github.io/)** · [Read the case study](https://arjunguptadataanalyst.github.io/itc-hotels-python.html)
+**Arjun Gupta · [Arjun Analyst](https://arjunguptadataanalyst.github.io/)** · [Read the case study](https://arjunguptadataanalyst.github.io/itc-hotels-python.html) · [About the dataset](https://arjunguptadataanalyst.github.io/hotel-booking-dataset.html)
 
 Would a hotel earn more by moving bookings to its own website? I compared six booking channels in **300,000 synthetic records**. The website had the highest average recorded value across all bookings. Once I restricted the comparison to checked-out stays, MakeMyTrip took the lead.
 
